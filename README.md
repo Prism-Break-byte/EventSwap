@@ -2,9 +2,9 @@
 
 Mobilna aplikacija za varno preprodajo vstopnic za koncerte, festivale, športne prireditve in gledališke predstave. Uporabniki med seboj prodajajo in kupujejo vstopnice (C2C).
 
-**Predmet:** Elektronsko in mobilno poslovanje, 2026/27
-**Avtorja:** Aleksander Filipović, Mark Šincek
-**Platforma:** Android aplikacija (Flutter, Dart); Firebase Authentication in Cloud Firestore
+**Predmet:** Elektronsko in mobilno poslovanje, 2026/27 <br>
+**Avtorja:** Aleksander Filipović, Mark Šincek <br>
+**Platforma:** Android aplikacija (Flutter, Dart); Firebase Authentication in Cloud Firestore <br>
 
 **Specifikacija:** [docs/SPECIFIKACIJA.md](docs/SPECIFIKACIJA.md)
 
