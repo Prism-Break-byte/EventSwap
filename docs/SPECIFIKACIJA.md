@@ -515,76 +515,52 @@ Branje in pisanje zbirk `users`, `events`, `reservations` in `ratings`. Dokument
 ### 8.1 Objava vstopnice
 
 ```mermaid
+%%{init: {"sequence": {"mirrorActors": false}}}%%
 sequenceDiagram
     actor P as Prodajalec
     participant A as Aplikacija
     participant F as Firestore
-    P->>A: izpolni obrazec in izbere fotografijo
-    A->>A: preveri dan, mesec, leto, uro, ceno in velikost fotografije
-    alt napaka v obrazcu
-        A-->>P: sporočilo pod poljem
-    else obrazec je veljaven
-        A->>F: add events (status available, ownerId, createdAt)
-        Note over F: pravila preverijo prijavo, potrjen e-naslov in lastništvo
-        alt pravila zavrnejo zapis
-            F-->>A: permission-denied
-            A-->>P: Napaka z opisom
-        else zapis uspe
-            F-->>A: nov dokument
-            A-->>P: vrnemo se na domačo stran
-        end
-    end
+    P->>A: vnese podatke in izbere fotografijo
+    A->>A: preveri datum, uro in ceno
+    A->>F: zapiše vstopnico s stanjem available
+    F-->>A: potrjeno
+    A-->>P: vstopnica je na seznamu
 ```
+
+Če podatki niso veljavni, aplikacija prikaže sporočilo pod poljem in zapisa ne pošlje. Če pravila Firestore zapis zavrnejo, aplikacija prikaže napako.
 
 ### 8.2 Nakup: zahteva, potrditev in prejem
 
 ```mermaid
+%%{init: {"sequence": {"mirrorActors": false}}}%%
 sequenceDiagram
     actor K as Kupec
-    actor P as Prodajalec
     participant A as Aplikacija
-    participant F as Firestore
-    K->>A: Zahtevaj nakup (ponujena cena, kraj, sporočilo)
-    A->>F: poizvedba: ali že obstaja odprta zahteva tega kupca
-    A->>F: add reservations (status requested)
-    Note over F: pravila preverijo, da vstopnica obstaja, je na voljo in da prodajalec ni kupec
-    F-->>A: potrjeno
-    A-->>K: Zahteva je poslana
-    P->>A: Potrdi zahtevo
-    A->>F: batch: reservation confirmed in event reserved
-    alt vstopnica je že rezervirana
-        F-->>A: napaka, pred pisanjem je preverjeno stanje
-        A-->>P: Vstopnica je že rezervirana ali prodana
-    else uspeh
-        F-->>A: potrjeno
-        A-->>P: Rezervacija potrjena
-        Note over K,P: zaslona se samodejno osvežita in prikažeta kontakt
-    end
-    K->>A: Prejel sem vstopnico
-    A->>F: batch: reservation completed in event sold
-    F-->>A: potrjeno
-    A-->>K: Nakup je zaključen
+    actor P as Prodajalec
+    K->>A: pošlje zahtevo za nakup
+    P->>A: potrdi zahtevo v zavihku Prodaje
+    A-->>K: zahteva je potrjena, kontakt je viden
+    K->>A: potrdi prejem vstopnice
+    A-->>K: nakup je zaključen
 ```
+
+Zavrnitev poteka enako kot potrditev, le da prodajalec izbere "Zavrni", kupec pa vidi stanje "Zavrnjeno".
 
 ### 8.3 Ocena prodajalca
 
 ```mermaid
+%%{init: {"sequence": {"mirrorActors": false}}}%%
 sequenceDiagram
     actor K as Kupec
     participant A as Aplikacija
     participant F as Firestore
-    K->>A: izbere 4 zvezdice in napiše komentar
-    A->>F: transakcija: preberi oceno z ID-jem rezervacije
-    alt ocena že obstaja
-        F-->>A: dokument obstaja
-        A-->>K: Ta nakup je že ocenjen
-    else ocene še ni
-        A->>F: zapiši oceno v transakciji
-        Note over F: pravila preverijo, da je rezervacija zaključena in da je ocenjevalec kupec
-        F-->>A: potrjeno
-        A-->>K: Hvala za oceno
-    end
+    K->>A: odda oceno z zvezdicami in komentarjem
+    A->>F: transakcija zapiše oceno z ID-jem rezervacije
+    F-->>A: potrjeno
+    A-->>K: Hvala za oceno
 ```
+
+Če ocena za to rezervacijo že obstaja, transakcija ne zapiše ničesar in aplikacija prikaže "Ta nakup je že ocenjen."
 
 ### 8.4 Stanja
 
