@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "829901994332",
+    "project_id": "eventswap-9083e",
+    "storage_bucket": "eventswap-9083e.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:829901994332:android:cc6c8e948756133d3c2999",
+        "android_client_info": {
+          "package_name": "com.example.eventswap"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDjhRynauyNq-kN3-zCfwsfiu_Tuo-qD1I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
